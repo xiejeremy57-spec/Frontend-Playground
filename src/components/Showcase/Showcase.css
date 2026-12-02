@@ -1,0 +1,444 @@
+/* =================================
+   Product Showcase
+   ================================= */
+
+.showcase-section {
+  padding-bottom: var(--section-spacing);
+}
+
+.showcase-window {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 540px;
+
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+
+  overflow: hidden;
+}
+
+
+/* =================================
+   顶部工具栏
+   ================================= */
+
+.window-toolbar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 48px;
+  flex-shrink: 0;
+
+  padding-inline: 76px;
+
+  background-color: #fafbf9;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.window-controls {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.window-dot {
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+}
+
+.dot-red {
+  background-color: #eb8076;
+}
+
+.dot-yellow {
+  background-color: #e7bd59;
+}
+
+.dot-green {
+  background-color: #73b781;
+}
+
+.window-address {
+  width: 100%;
+  max-width: 360px;
+  min-width: 0;
+
+  padding: 4px 12px;
+
+  background-color: #eef0ed;
+  border-radius: var(--radius-sm);
+
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* =================================
+   窗口主体
+   ================================= */
+
+.window-body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+/* =================================
+   左侧文件列表
+   ================================= */
+
+.editor-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  width: 24%;
+  flex-shrink: 0;
+
+  padding: var(--space-3);
+
+  background-color: #f6f8f5;
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar-title {
+  padding-inline: var(--space-2);
+
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: #354235;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  font-size: var(--font-size-sm);
+  color: #687168;
+}
+
+.folder-row,
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  min-height: 32px;
+  padding-inline: var(--space-2);
+
+  border-radius: var(--radius-sm);
+}
+
+.folder-files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  padding-left: var(--space-3);
+}
+
+.file-icon {
+  width: 20px;
+  flex-shrink: 0;
+
+  font-size: var(--font-size-xs);
+}
+
+.file-name {
+  min-width: 0;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-active {
+  background-color: #e3ece0;
+  color: #24563d;
+}
+
+
+/* =================================
+   右侧编辑器
+   ================================= */
+
+.editor-main {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* 文件标题栏 */
+
+.editor-tab {
+  display: flex;
+  align-items: center;
+
+  height: 44px;
+  flex-shrink: 0;
+  padding-inline: var(--space-5);
+
+  background-color: #fafbf9;
+  border-bottom: 1px solid var(--color-border);
+
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #354235;
+}
+
+
+/* =================================
+   编辑器主体
+   ================================= */
+
+.editor-body {
+  position: relative;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 460px;
+
+  background-color: #ffffff;
+
+  --line-number-width: 44px;
+  --code-line-height: 28px;
+  --editor-padding: 12px;
+}
+
+
+/* =================================
+   底层代码列表
+   ================================= */
+
+.code-lines {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  padding-block: var(--editor-padding);
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+
+  min-height: var(--code-line-height);
+
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  line-height: var(--code-line-height);
+}
+
+.line-number {
+  width: var(--line-number-width);
+  flex-shrink: 0;
+
+  text-align: center;
+  color: #9ca3af;
+}
+
+.code-text {
+  flex: 1;
+  min-width: 0;
+
+  font: inherit;
+  white-space: pre;
+  overflow: hidden;
+
+  color: #374151;
+}
+
+.code-keyword {
+  color: #7755a4;
+}
+
+.code-row-error .code-text {
+  background-color: #fff0ee;
+  color: #b64b45;
+}
+
+
+/* =================================
+   AI 悬浮审查卡片
+   ================================= */
+
+.review-card {
+  position: absolute;
+
+  top: calc(
+    var(--editor-padding) + var(--code-line-height) * 7
+  );
+
+  left: var(--line-number-width);
+  right: 24px;
+
+  padding: var(--space-4);
+
+  background-color: #ffffff;
+  border: 1px solid #cbd7c8;
+  border-radius: var(--radius-lg);
+
+  box-shadow: 5px 6px 0 #24563d12;
+
+  z-index: 1;
+}
+
+
+/* 卡片头部 */
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+
+  padding-bottom: var(--space-3);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.review-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.review-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  background-color: #24563d;
+  border-radius: var(--radius-md);
+
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.review-brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  line-height: 1.2;
+}
+
+.review-brand-info strong {
+  font-size: var(--font-size-base);
+  color: #273d2e;
+}
+
+.review-brand-info span {
+  font-size: var(--font-size-xs);
+  color: #8c9589;
+}
+
+.review-badge {
+  padding: 4px 10px;
+
+  background-color: #fff1dc;
+  border-radius: var(--radius-full);
+
+  font-size: var(--font-size-xs);
+  color: #9b681f;
+
+  white-space: nowrap;
+}
+
+
+/* 卡片内容 */
+
+.review-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  padding-top: var(--space-3);
+}
+
+.review-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: #263829;
+}
+
+.review-description {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: #647063;
+}
+
+.review-suggestion {
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+
+  background-color: #edf5eb;
+  border-radius: var(--radius-sm);
+
+  font-family: Consolas, Monaco, monospace;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-relaxed);
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  color: #455345;
+}
+
+.suggestion-added {
+  color: #397446;
+}
+
+
+/* =================================
+   基础窄屏适配
+   ================================= */
+
+@media (max-width: 768px) {
+  .editor-sidebar {
+    display: none;
+  }
+
+  .editor-body {
+    min-height: 540px;
+    --line-number-width: 32px;
+  }
+
+  .review-card {
+    right: 12px;
+  }
+
+  .code-row {
+    font-size: 12px;
+  }
+}

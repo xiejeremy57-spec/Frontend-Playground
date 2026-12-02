@@ -1,0 +1,81 @@
+/* ==============================
+   Features Section
+   ============================== */
+
+.features-section {
+  width: 100%;
+  padding-block: var(--section-spacing);
+}
+
+.features-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.features-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #39865e;
+}
+
+.features-title {
+  max-width: 720px;
+
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.features-description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+
+/* Grid 大盒子 */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+
+/* 卡片公共样式 */
+
+.feature-card {
+  min-height: 320px;
+  padding: var(--space-5);
+
+  background-color: #f8f8f5;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+
+/* 跨两列的卡片 */
+
+.feature-card-wide {
+  grid-column: span 2;
+  background-color: #f1f6ee;
+}
+
+
+/* 移动端布局 */
+
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card-wide {
+    grid-column: span 1;
+  }
+}

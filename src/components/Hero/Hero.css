@@ -1,0 +1,124 @@
+/* ==============================
+   Hero Section
+   ============================== */
+
+.hero-section {
+  width: 100%;
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+
+/* 顶部标签 */
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  padding: 6px 14px;
+  background-color: #edf4e9;
+  color: #386142;
+
+  border: 1px solid #d6e5d0;
+  border-radius: var(--radius-full);
+
+  font-size: var(--font-size-sm);
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+
+  background-color: #40854a;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+
+/* 主标题 */
+
+.hero-title {
+  font-size: clamp(32px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title-accent {
+  color: #24563d;
+}
+
+
+/* 产品介绍 */
+
+.hero-description {
+  max-width: 600px;
+
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+}
+
+
+/* 操作按钮盒子 */
+
+.hero-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  margin-top: var(--space-2);
+}
+
+
+/* 按钮公共样式 */
+
+.hero-primary-button,
+.hero-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+  padding: 12px 24px;
+
+  font-size: var(--font-size-base);
+  font-weight: 600;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.hero-primary-button {
+  background-color: #24563d;
+  color: #ffffff;
+}
+
+.hero-secondary-button {
+  background-color: #ffffff;
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+
+/* 底部提示 */
+
+.hero-note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
